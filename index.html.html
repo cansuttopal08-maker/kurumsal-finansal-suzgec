@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kurumsal Finansal Süzgeç — Bütçe, Onay ve Masraf Takip Sistemi</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --navy: #0f294a;
+      --navy-hover: #1e3a8a;
+      --accent: #2563eb;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --green-bd: #a7f3d0;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-bd: #fecaca;
+      --slate-bg: #f1f5f9;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.14);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px 24px 36px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header Card */
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f294a, #1d4ed8);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
+      flex-shrink: 0;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .title-row h1 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .sim-pill {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-soft);
+      border-color: #94a3b8;
+    }
+
+    .btn-amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-bd);
+      color: #92400e;
+    }
+
+    .btn-amber:hover {
+      background: #fef3c7;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-hover);
+    }
+
+    .btn-blue {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-blue:hover {
+      background: #1d4ed8;
+    }
+
+    /* Toast / System Log Banner */
+    .status-banner {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 11px;
+      padding: 11px 16px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-banner.warn {
+      border-left-color: var(--amber);
+      background: #fffbeb;
+    }
+
+    .status-banner.err {
+      border-left-color: var(--red);
+      background: #fef2f2;
+    }
+
+    .status-banner.ok {
+      border-left-color: var(--green);
+      background: #ecfdf5;
+    }
+
+    /* 4 KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: border-color 0.2s;
+    }
+
+    .kpi-card.critical {
+      border-color: #fca5a5;
+      background: #fffafa;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .tag-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--slate-bg);
+      color: #334155;
+      border: 1px solid var(--border);
+    }
+
+    .tag-pill.crit {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: var(--red-bd);
+    }
+
+    .tag-pill.ok {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: var(--green-bd);
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .progress-track {
+      height: 5px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #1d4ed8;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.crit {
+      background: var(--red);
+    }
+
+    /* Main 2-Column Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      font-size: 13.5px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .form-control:disabled {
+      background: #f1f5f9;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.15s;
+    }
+
+    .submit-btn:hover {
+      background: var(--navy-hover);
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .panel-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .info-chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 9px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead th {
+      background: var(--navy);
+      color: #fff;
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    tbody tr.row-cancelled {
+      background: #f8fafc;
+      color: #94a3b8;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .badge-ok {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-bd);
+    }
+
+    .badge-warn {
+      background: var(--amber-bg);
+      color: #b45309;
+      border: 1px solid var(--amber-bd);
+    }
+
+    .badge-crit {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid var(--red-bd);
+    }
+
+    .badge-muted {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #cbd5e1;
+    }
+
+    .badge-blue {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-xs {
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .btn-pay {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: var(--green-bd);
+    }
+
+    .btn-pay:hover {
+      background: #d1fae5;
+    }
+
+    .btn-cancel {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: var(--red-bd);
+    }
+
+    .btn-cancel:hover {
+      background: #fee2e2;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12.5px;
+    }
+
+    .summary-strip strong {
+      display: block;
+      font-size: 15px;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .alert-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 13px;
+      color: #78350f;
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 1100px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .summary-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .top-actions, .workspace > .card:first-child, .tabs-bar, .action-group, .status-banner {
+        display: none !important;
+      }
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-badge">₺</div>
+        <div>
+          <div class="title-row">
+            <h1>Kurumsal Finansal Süzgeç</h1>
+            <span class="sim-pill" id="simDayBadge">Simülasyon Günü: +0 Gün</span>
+          </div>
+          <div class="subtitle">
+            Bütçe, Onay ve Masraf Takip Sistemi (MAX_FIS = 100 | 8 Paralel Dizi &amp; 3×3 Kategori Matrisi)
+          </div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn btn-navy" onclick="openBudgetModal()">⚙ Departman Bütçeleri (1. Aşama)</button>
+        <button class="btn btn-blue" onclick="loadSampleData()">📥 Örnek Test Verisi Yükle (Seçenek 8)</button>
+        <button class="btn" onclick="resetAllData()">↺ Sıfırla</button>
+        <button class="btn btn-amber" onclick="advanceDay()">🕒 +1 Gün İleri Sar</button>
+        <button class="btn" onclick="window.print()">🖨 Raporu Yazdır / PDF Kaydet</button>
+      </div>
+    </header>
+
+    <!-- SYSTEM STATUS BANNER -->
+    <div class="status-banner warn" id="statusBanner">
+      <span id="statusText">[1. AŞAMA] Departman başlangıç bütçeleri 0,00 TL olarak başlatıldı. Önce "Departman Bütçeleri (1. Aşama)" butonundan aylık bütçeleri tanımlayınız, ardından fiş girişi veya Seçenek 8 örnek test verisi yüklemesi yapabilirsiniz.</span>
+      <span class="tag-pill" id="capacityPill">Kapasite: 0 / 100 Fiş</span>
+    </div>
+
+    <!-- 4 KPI CARDS -->
+    <section class="kpi-grid">
+      <div class="kpi-card" id="kpiCard0">
+        <div class="kpi-top">
+          <span class="kpi-label">Pazarlama Kalan Bütçe</span>
+          <span class="tag-pill" id="kpiBadge0">TANIMSIZ</span>
+        </div>
+        <div class="kpi-value" id="kpiVal0">0,00 TL</div>
+        <div class="kpi-sub" id="kpiSub0">Toplam Limit: 0,00 TL • Harcanan: 0,00 TL</div>
+        <div class="progress-track"><div class="progress-fill" id="kpiBar0" style="width: 0%"></div></div>
+      </div>
+
+      <div class="kpi-card" id="kpiCard1">
+        <div class="kpi-top">
+          <span class="kpi-label">BT Kalan Bütçe</span>
+          <span class="tag-pill" id="kpiBadge1">TANIMSIZ</span>
+        </div>
+        <div class="kpi-value" id="kpiVal1">0,00 TL</div>
+        <div class="kpi-sub" id="kpiSub1">Toplam Limit: 0,00 TL • Harcanan: 0,00 TL</div>
+        <div class="progress-track"><div class="progress-fill" id="kpiBar1" style="width: 0%"></div></div>
+      </div>
+
+      <div class="kpi-card" id="kpiCard2">
+        <div class="kpi-top">
+          <span class="kpi-label">İK Kalan Bütçe</span>
+          <span class="tag-pill" id="kpiBadge2">TANIMSIZ</span>
+        </div>
+        <div class="kpi-value" id="kpiVal2">0,00 TL</div>
+        <div class="kpi-sub" id="kpiSub2">Toplam Limit: 0,00 TL • Harcanan: 0,00 TL</div>
+        <div class="progress-track"><div class="progress-fill" id="kpiBar2" style="width: 0%"></div></div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Net Maaş Mahsuplaşma (Seçenek 5)</span>
+          <span class="tag-pill" id="kpiSalaryBadge">DENGEDE</span>
+        </div>
+        <div class="kpi-value" id="kpiSalaryNet">0,00 TL</div>
+        <div class="kpi-sub" id="kpiSalarySub">Alacak (+): 0,00 TL | Kesinti (-): 0,00 TL</div>
+      </div>
+    </section>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+      <!-- LEFT FORM: SEÇENEK 1 -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Yeni Masraf Fişi Girişi</div>
+            <div class="card-desc" id="formCapDesc">Kapasite: 0 / 100 Fiş (Sonraki Fiş ID: #0)</div>
+          </div>
+          <span class="tag-pill">Seçenek 1</span>
+        </div>
+
+        <form id="receiptForm" onsubmit="handleAddReceipt(event)">
+          <div class="form-group">
+            <label for="deptSelect">Departman</label>
+            <select id="deptSelect" class="form-control">
+              <option value="0">0 - Pazarlama</option>
+              <option value="1">1 - BT</option>
+              <option value="2">2 - IK</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="catSelect">Harcama Kategorisi</label>
+            <select id="catSelect" class="form-control">
+              <option value="0">0 - Yol</option>
+              <option value="1">1 - Konaklama</option>
+              <option value="2">2 - Yazilim/Egitim</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="typeSelect">Fiş Türü (Süzgeç Ayrımı)</label>
+            <select id="typeSelect" class="form-control" onchange="toggleVadeInput()">
+              <option value="1">1 - Şirket Masrafı (Bütçeden Düşer)</option>
+              <option value="2">2 - Şahsi Hatalı Harcama (Maaştan Kesilir)</option>
+            </select>
+          </div>
+
+          <div class="row-2">
+            <div class="form-group">
+              <label for="amountInput">Tutar (TL)</label>
+              <input type="number" id="amountInput" class="form-control" step="0.01" min="0.01" placeholder="Örn: 450" required />
+            </div>
+            <div class="form-group">
+              <label for="dueInput">Vade Süresi (Gün)</label>
+              <input type="number" id="dueInput" class="form-control" step="1" min="0" value="7" required />
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">+ Masraf Fişini Süzgeçten Geçir ve Kaydet</button>
+        </form>
+      </section>
+
+      <!-- RIGHT PANEL: TABS (SEÇENEK 2, 3, 4, 5, 6, 7) -->
+      <section class="card">
+        <div class="tabs-bar">
+          <button class="tab-btn active" id="tabBtnReport" onclick="switchTab('report')">
+            Genel Fiş Raporu, Ödeme &amp; Çıkarma (Seçenek 2, 6, 7)
+          </button>
+          <button class="tab-btn" id="tabBtnPriority" onclick="switchTab('priority')">
+            Aciliyet Sıralaması — Bubble Sort (Seçenek 3)
+          </button>
+          <button class="tab-btn" id="tabBtnDashboard" onclick="switchTab('dashboard')">
+            Dashboard &amp; 3×3 Bütçe Matrisi (Seçenek 4, 5)
+          </button>
+        </div>
+
+        <!-- TAB 1: GENEL FİŞ RAPORU, ÖDEME & ÇIKARMA -->
+        <div class="tab-panel active" id="panelReport">
+          <div class="panel-banner">
+            <div>
+              <div class="card-title">Genel Fiş Rapor Dökümü</div>
+              <div class="card-desc">8 Paralel Dizi (0 → fisSayaci) • Tüm aktif, ödenmiş, şahsi ve iptal edilen kayıtlar</div>
+            </div>
+            <div class="info-chip">Fiş çıkarıldığında kalıcı ID'ler kaymaz; tutar ilgili bütçe/maaş bakiyesine iade edilir</div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fiş ID</th>
+                  <th>Departman</th>
+                  <th>Kategori</th>
+                  <th>Tür</th>
+                  <th class="num">Tutar</th>
+                  <th>Vade / Kalan</th>
+                  <th>Durum</th>
+                  <th>İşlem (Seçenek 2 / 6)</th>
+                </tr>
+              </thead>
+              <tbody id="generalTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="summary-strip" id="generalSummaryStrip">
+            <div>Toplam Kayıtlı Fiş<strong id="sumTotalCount">0 adet</strong></div>
+            <div>Aktif Şirket Masrafı Toplamı<strong id="sumCompanyTotal">0,00 TL</strong></div>
+            <div>Aktif Şahsi Harcama Toplamı<strong id="sumPersonalTotal">0,00 TL</strong></div>
+            <div>Genel Kalan Kullanılabilir Bütçe<strong id="sumRemainingBudget">0,00 TL</strong></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: ACİLİYET SIRALAMASI (BUBBLE SORT) -->
+        <div class="tab-panel" id="panelPriority">
+          <div class="panel-banner">
+            <div>
+              <div class="card-title">Gecikme Analizi ve Aciliyet Sıralaması (Çift Kriterli Bubble Sort)</div>
+              <div class="card-desc">1. Kriter: Kalan gün sayısına göre artan • 2. Kriter: Eşitlikte harcama tutarına göre azalan</div>
+            </div>
+            <div class="info-chip">Yalnızca ödenmemiş ve iptal edilmemiş aktif şirket masraf fişleri sıralanır</div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sıra</th>
+                  <th>Fiş ID</th>
+                  <th>Departman</th>
+                  <th>Kategori</th>
+                  <th class="num">Tutar (TL)</th>
+                  <th class="num">Geçen Gün</th>
+                  <th class="num">Kalan Gün</th>
+                  <th>Durum / Uyarı Etiketi</th>
+                </tr>
+              </thead>
+              <tbody id="priorityTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: DASHBOARD & 3x3 MATRİS + MAAŞ ÖZETİ -->
+        <div class="tab-panel" id="panelDashboard">
+          <div class="panel-banner">
+            <div>
+              <div class="card-title">Departman Bütçe Özeti ve 3×3 Kategori Harcama Matrisi</div>
+              <div class="card-desc">kategoriHarcamalari[3][3] matrisi üzerinden departman ve kategori bazlı harcama dağılımı</div>
+            </div>
+            <div class="info-chip">Kalan bütçe başlangıç limitinin %20'sinin altına düştüğünde KRİTİK uyarısı verilir</div>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom: 18px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Departman</th>
+                  <th class="num">Toplam Limit (TL)</th>
+                  <th class="num">Harcanan (TL)</th>
+                  <th class="num">Kalan (TL)</th>
+                  <th class="num">Kullanım %</th>
+                  <th>Bütçe Durumu</th>
+                </tr>
+              </thead>
+              <tbody id="deptSummaryBody"></tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom: 18px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Departman × Kategori</th>
+                  <th class="num">0 - Yol (TL / Pay)</th>
+                  <th class="num">1 - Konaklama (TL / Pay)</th>
+                  <th class="num">2 - Yazilim/Egitim (TL / Pay)</th>
+                </tr>
+              </thead>
+              <tbody id="matrixTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="summary-strip">
+            <div>Şirket Adına Onaylı Masraflar (Maaşa Eklenecek)<strong id="dashSalaryAdd" style="color: var(--green);">+0,00 TL</strong></div>
+            <div>Şahsi Hatalı Harcamalar (Maaştan Kesilecek)<strong id="dashSalaryDeduct" style="color: var(--red);">-0,00 TL</strong></div>
+            <div>Net Maaş Farkı (Alacak - Kesinti)<strong id="dashSalaryNet">0,00 TL</strong></div>
+            <div>Mahsuplaşma Sonucu<strong id="dashSalaryNote">Dengede</strong></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL 1: DEPARTMAN BÜTÇE KURULUMU (1. AŞAMA) -->
+  <div class="modal-backdrop open" id="budgetModal">
+    <div class="modal-box">
+      <div class="modal-title">[1. AŞAMA] Departman Aylık Başlangıç Bütçeleri</div>
+      <div class="modal-desc">Her departman için 0'dan büyük aylık başlangıç bütçesi tanımlayınız (Örn: Örnek Test Verisi için Pazarlama ≥ 450, BT ≥ 1200, İK ≥ 700 TL).</div>
+      <div class="form-group">
+        <label for="initBudget0">Pazarlama Departmanı Başlangıç Bütçesi (TL)</label>
+        <input type="number" id="initBudget0" class="form-control" min="0.01" step="0.01" placeholder="Örn: 5000" />
+      </div>
+      <div class="form-group">
+        <label for="initBudget1">BT Departmanı Başlangıç Bütçesi (TL)</label>
+        <input type="number" id="initBudget1" class="form-control" min="0.01" step="0.01" placeholder="Örn: 5000" />
+      </div>
+      <div class="form-group">
+        <label for="initBudget2">İK Departmanı Başlangıç Bütçesi (TL)</label>
+        <input type="number" id="initBudget2" class="form-control" min="0.01" step="0.01" placeholder="Örn: 5000" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeBudgetModal()">Şimdilik 0 Bırak</button>
+        <button class="btn btn-navy" onclick="saveBudgets()">Bütçeleri Tanımla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: YÖNETİCİ BÜTÇE AŞIMI ONAY EKRANI (SEÇENEK 1) -->
+  <div class="modal-backdrop" id="overBudgetModal">
+    <div class="modal-box">
+      <div class="modal-title">⚠ Bütçe Aşımı Tespit Edildi — Yönetici Onayı</div>
+      <div class="modal-desc">Talep edilen şirket masrafı departmanın güncel kalan bakiyesini aşıyor.</div>
+      <div class="alert-box" id="overBudgetDetails"></div>
+      <div class="form-group">
+        <label for="extraBudgetInput">Tanımlanacak Ek Bütçe Tutarı (TL)</label>
+        <input type="number" id="extraBudgetInput" class="form-control" min="0.01" step="0.01" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-cancel" onclick="rejectOverBudget()">2: Reddet (İptal Et)</button>
+        <button class="btn btn-navy" onclick="approveOverBudget()">1: Ek Bütçe Tanımla ve Onayla</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sistem Sabitleri (C++ kodu ile birebir aynı)
+    const MAX_FIS = 100;
+    const DEPARTMAN_SAYISI = 3;
+    const KATEGORI_SAYISI = 3;
+
+    const departmanlar = ["Pazarlama", "BT", "IK"];
+    const kategoriler = ["Yol", "Konaklama", "Yazilim/Egitim"];
+
+    // 1D Departman Bütçe Dizileri (C++ başlangıç durumu gibi 0.0)
+    let baslangicButceleri = [0.0, 0.0, 0.0];
+    let guncelButceler = [0.0, 0.0, 0.0];
+
+    // 2D Kategori Harcamaları Matrisi [3][3]
+    let kategoriHarcamalari = [
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0]
+    ];
+
+    // 8 Paralel Fiş Dizisi (İndeks = Kalıcı Fiş ID)
+    let fisDepartman = new Array(MAX_FIS);
+    let fisKategori = new Array(MAX_FIS);
+    let fisTutar = new Array(MAX_FIS);
+    let fisTur = new Array(MAX_FIS);
+    let fisKayitGunOffset = new Array(MAX_FIS);
+    let fisVadeGun = new Array(MAX_FIS);
+    let fisOdendi = new Array(MAX_FIS).fill(false);
+    let fisIptal = new Array(MAX_FIS).fill(false);
+
+    let fisSayaci = 0;
+    let maasaEklenecek = 0.0;
+    let maastanKesilecek = 0.0;
+    let simulasyonGunu = 0;
+    let bekleyenOnayFisi = null;
+
+    function formatTL(val) {
+      return val.toLocaleString("tr-TR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }) + " TL";
+    }
+
+    function setStatus(msg, type = "") {
+      const banner = document.getElementById("statusBanner");
+      banner.className = "status-banner" + (type ? " " + type : "");
+      document.getElementById("statusText").textContent = msg;
+    }
+
+    function toggleVadeInput() {
+      const tur = parseInt(document.getElementById("typeSelect").value, 10);
+      const dueInput = document.getElementById("dueInput");
+      if (tur === 2) {
+        dueInput.value = 0;
+        dueInput.disabled = true;
+      } else {
+        dueInput.disabled = false;
+        if (parseInt(dueInput.value, 10) === 0) dueInput.value = 7;
+      }
+    }
+
+    function switchTab(tabName) {
+      const tabs = ["report", "priority", "dashboard"];
+      tabs.forEach((t) => {
+        document.getElementById("tabBtn" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tabName);
+        document.getElementById("panel" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tabName);
+      });
+    }
+
+    // Seçenek 1: Yeni Masraf Fişi Girişi
+    function handleAddReceipt(e) {
+      e.preventDefault();
+      if (fisSayaci >= MAX_FIS) {
+        setStatus(`[UYARI] Maksimum fiş kapasitesine (${MAX_FIS}) ulaşıldı! Yeni kayıt eklenemez.`, "warn");
+        return;
+      }
+
+      const dept = parseInt(document.getElementById("deptSelect").value, 10);
+      const kat = parseInt(document.getElementById("catSelect").value, 10);
+      const tur = parseInt(document.getElementById("typeSelect").value, 10);
+      const tutar = parseFloat(document.getElementById("amountInput").value);
+      const vade = tur === 1 ? parseInt(document.getElementById("dueInput").value, 10) : 0;
+
+      if (isNaN(tutar) || tutar <= 0) {
+        setStatus("[HATA] Harcama tutarı 0'dan büyük geçerli bir sayı olmalıdır!", "err");
+        return;
+      }
+      if (tur === 1 && (isNaN(vade) || vade < 0)) {
+        setStatus("[HATA] Vade süresi negatif olamaz! 0 veya pozitif tam sayı giriniz.", "err");
+        return;
+      }
+
+      if (tur === 1) {
+        if (tutar > guncelButceler[dept]) {
+          const eksikTutar = tutar - guncelButceler[dept];
+          bekleyenOnayFisi = { dept, kat, tutar, vade, eksikTutar };
+          document.getElementById("overBudgetDetails").innerHTML =
+            `<strong>Departman:</strong> ${departmanlar[dept]}<br>` +
+            `<strong>Kalan Bakiye:</strong> ${formatTL(guncelButceler[dept])}<br>` +
+            `<strong>Talep Edilen:</strong> ${formatTL(tutar)}<br>` +
+            `<strong>Eksik Bakiye:</strong> ${formatTL(eksikTutar)}`;
+          document.getElementById("extraBudgetInput").value = eksikTutar.toFixed(2);
+          document.getElementById("overBudgetModal").classList.add("open");
+          return;
+        }
+        commitCompanyReceipt(dept, kat, tutar, vade);
+      } else {
+        // Tür 2: Şahsi Hatalı Harcama
+        const id = fisSayaci;
+        fisDepartman[id] = dept;
+        fisKategori[id] = kat;
+        fisTutar[id] = tutar;
+        fisTur[id] = 2;
+        fisKayitGunOffset[id] = simulasyonGunu;
+        fisVadeGun[id] = 0;
+        fisOdendi[id] = true;
+        fisIptal[id] = false;
+
+        maastanKesilecek += tutar;
+        fisSayaci++;
+
+        document.getElementById("amountInput").value = "";
+        setStatus(`[KAYIT BAŞARILI] Şahsi hatalı harcama Fiş #${id} olarak kaydedildi. Departman bütçesi etkilenmedi; tutar maaş kesintisine eklendi.`, "ok");
+        renderAll();
+      }
+    }
+
+    function commitCompanyReceipt(dept, kat, tutar, vade) {
+      const id = fisSayaci;
+      fisDepartman[id] = dept;
+      fisKategori[id] = kat;
+      fisTutar[id] = tutar;
+      fisTur[id] = 1;
+      fisKayitGunOffset[id] = simulasyonGunu;
+      fisVadeGun[id] = vade;
+      fisOdendi[id] = false;
+      fisIptal[id] = false;
+
+      guncelButceler[dept] -= tutar;
+      kategoriHarcamalari[dept][kat] += tutar;
+      maasaEklenecek += tutar;
+      fisSayaci++;
+
+      document.getElementById("amountInput").value = "";
+
+      if (guncelButceler[dept] < baslangicButceleri[dept] * 0.20) {
+        setStatus(`[KRİTİK UYARI] Fiş #${id} kaydedildi. ${departmanlar[dept]} departmanı bütçesi %20 kritik sınırının altına düştü! (Kalan: ${formatTL(guncelButceler[dept])})`, "warn");
+      } else {
+        setStatus(`[KAYIT BAŞARILI] Şirket masrafı Fiş #${id} olarak kaydedildi. ${departmanlar[dept]} Kalan Bütçe: ${formatTL(guncelButceler[dept])}`, "ok");
+      }
+      renderAll();
+    }
+
+    function approveOverBudget() {
+      if (!bekleyenOnayFisi) return;
+      const { dept, kat, tutar, vade } = bekleyenOnayFisi;
+      const ekButce = parseFloat(document.getElementById("extraBudgetInput").value);
+
+      if (isNaN(ekButce) || ekButce <= 0 || guncelButceler[dept] + ekButce < tutar) {
+        setStatus("[İPTAL] Tanımlanan ek bütçe harcamayı karşılamaya yetmiyor. İşlem iptal edildi.", "err");
+        bekleyenOnayFisi = null;
+        document.getElementById("overBudgetModal").classList.remove("open");
+        return;
+      }
+
+      baslangicButceleri[dept] += ekButce;
+      guncelButceler[dept] += ekButce;
+      bekleyenOnayFisi = null;
+      document.getElementById("overBudgetModal").classList.remove("open");
+      commitCompanyReceipt(dept, kat, tutar, vade);
+    }
+
+    function rejectOverBudget() {
+      bekleyenOnayFisi = null;
+      document.getElementById("overBudgetModal").classList.remove("open");
+      setStatus("[REDDEDİLDİ] Fiş yönetici tarafından reddedildi. Kayıt yapılmadı, bakiye değişmedi.", "err");
+    }
+
+    // Seçenek 2: Fiş Ödeme Tamamlama
+    function completePayment(id) {
+      if (id < 0 || id >= fisSayaci) return;
+      if (fisIptal[id]) {
+        setStatus(`[UYARI] Fiş #${id} daha önce çıkarılmış (iptal edilmiş)! İptal edilen fişe ödeme yapılamaz.`, "warn");
+        return;
+      }
+      if (fisTur[id] === 2) {
+        setStatus(`[BİLGİ] Fiş #${id} şahsi hatalı harcamadır; şirket tarafından ödenmez, maaştan kesilir.`, "warn");
+        return;
+      }
+      if (fisOdendi[id]) {
+        setStatus(`[UYARI] Fiş #${id} daha önce ödenmiştir! Mükerrer ödeme engellendi.`, "warn");
+        return;
+      }
+      fisOdendi[id] = true;
+      setStatus(`[ÖDEME TAMAMLANDI] Fiş #${id} ('Ödendi') olarak güncellendi. Bütçe onay anında düşüldüğü için bakiye değişmedi.`, "ok");
+      renderAll();
+    }
+
+    // Seçenek 6: Fiş Çıkarma (İptal Etme ve Finansal Bakiye Iadesi)
+    function cancelReceipt(id) {
+      if (id < 0 || id >= fisSayaci || fisIptal[id]) return;
+
+      const d = fisDepartman[id];
+      const k = fisKategori[id];
+      const t = fisTutar[id];
+
+      if (fisTur[id] === 1) {
+        guncelButceler[d] += t;
+        kategoriHarcamalari[d][k] -= t;
+        maasaEklenecek -= t;
+        fisOdendi[id] = true;
+        fisIptal[id] = true;
+        setStatus(`[FİŞ ÇIKARILDI] Fiş #${id} iptal edildi (diğer Fiş ID'leri korundu). ${departmanlar[d]} bütçesine ${formatTL(t)} iade edildi.`, "warn");
+      } else {
+        maastanKesilecek -= t;
+        fisIptal[id] = true;
+        setStatus(`[FİŞ ÇIKARILDI] Şahsi harcama Fiş #${id} iptal edildi. Personel maaş kesintisi borcundan ${formatTL(t)} düşüldü.`, "warn");
+      }
+      renderAll();
+    }
+
+    // Seçenek 8: Kabul Testi / Sunum İçin Örnek Geçmiş Tarihli Kayıt Yükle
+    function loadSampleData() {
+      if (fisSayaci + 4 > MAX_FIS) {
+        setStatus("[UYARI] Örnek kayıtlar için yeterli kapasite kalmadı!", "warn");
+        return;
+      }
+
+      const ornekDept = [0, 1, 2, 2];
+      const ornekKat = [0, 2, 1, 2];
+      const ornekTutar = [450.0, 1200.0, 200.0, 500.0];
+      const ornekGunOnce = [6, 21, 0, 0];
+      const ornekVade = [5, 30, 3, 3];
+
+      const gereksinim = [0.0, 0.0, 0.0];
+      for (let m = 0; m < 4; m++) gereksinim[ornekDept[m]] += ornekTutar[m];
+
+      for (let d = 0; d < DEPARTMAN_SAYISI; d++) {
+        if (guncelButceler[d] < gereksinim[d]) {
+          setStatus("[UYARI] Örnek senaryo verilerini (Pazarlama: 450, BT: 1200, İK: 700 TL) yüklemek için güncel bütçeler yetersiz! Önce 'Departman Bütçeleri (1. Aşama)' butonundan bütçe tanımlayınız.", "err");
+          return;
+        }
+      }
+
+      for (let m = 0; m < 4; m++) {
+        const d = ornekDept[m];
+        const k = ornekKat[m];
+        const t = ornekTutar[m];
+        const id = fisSayaci;
+
+        fisDepartman[id] = d;
+        fisKategori[id] = k;
+        fisTutar[id] = t;
+        fisTur[id] = 1;
+        fisKayitGunOffset[id] = simulasyonGunu - ornekGunOnce[m];
+        fisVadeGun[id] = ornekVade[m];
+        fisOdendi[id] = false;
+        fisIptal[id] = false;
+
+        guncelButceler[d] -= t;
+        kategoriHarcamalari[d][k] += t;
+        maasaEklenecek += t;
+        fisSayaci++;
+      }
+
+      setStatus("[TEST MODU] 4 adet örnek şirket fişi (geçmiş tarihli kayıtlar dahil) başarıyla yüklendi. Aciliyet sıralaması ve genel raporu inceleyebilirsiniz.", "ok");
+      renderAll();
+    }
+
+    function advanceDay() {
+      simulasyonGunu++;
+      setStatus(`Simülasyon zamanı 1 gün ileri alındı (Toplam: +${simulasyonGunu} Gün). Gecikme analizleri güncellendi.`);
+      renderAll();
+    }
+
+    function resetAllData() {
+      for (let d = 0; d < DEPARTMAN_SAYISI; d++) {
+        baslangicButceleri[d] = 0.0;
+        guncelButceler[d] = 0.0;
+        for (let k = 0; k < KATEGORI_SAYISI; k++) {
+          kategoriHarcamalari[d][k] = 0.0;
+        }
+      }
+      fisOdendi.fill(false);
+      fisIptal.fill(false);
+      fisSayaci = 0;
+      maasaEklenecek = 0.0;
+      maastanKesilecek = 0.0;
+      simulasyonGunu = 0;
+      setStatus("[SIFIRLANDI] Tüm kayıtlar ve bütçeler 0,00 TL olarak sıfırlandı. 1. Aşama bütçelerini tanımlayabilirsiniz.", "warn");
+      renderAll();
+      openBudgetModal();
+    }
+
+    function openBudgetModal() {
+      document.getElementById("initBudget0").value = baslangicButceleri[0] > 0 ? baslangicButceleri[0] : "";
+      document.getElementById("initBudget1").value = baslangicButceleri[1] > 0 ? baslangicButceleri[1] : "";
+      document.getElementById("initBudget2").value = baslangicButceleri[2] > 0 ? baslangicButceleri[2] : "";
+      document.getElementById("budgetModal").classList.add("open");
+    }
+
+    function closeBudgetModal() {
+      document.getElementById("budgetModal").classList.remove("open");
+    }
+
+    function saveBudgets() {
+      const yeni = [
+        parseFloat(document.getElementById("initBudget0").value),
+        parseFloat(document.getElementById("initBudget1").value),
+        parseFloat(document.getElementById("initBudget2").value)
+      ];
+
+      for (let d = 0; d < DEPARTMAN_SAYISI; d++) {
+        const harcanan = baslangicButceleri[d] - guncelButceler[d];
+        if (isNaN(yeni[d]) || yeni[d] <= 0 || yeni[d] < harcanan) {
+          setStatus(`[HATA] ${departmanlar[d]} departmanı aylık bütçesi 0'dan ve mevcut harcanan tutardan (${formatTL(harcanan)}) büyük geçerli bir sayı olmalıdır!`, "err");
+          return;
+        }
+      }
+
+      for (let d = 0; d < DEPARTMAN_SAYISI; d++) {
+        const harcanan = baslangicButceleri[d] - guncelButceler[d];
+        baslangicButceleri[d] = yeni[d];
+        guncelButceler[d] = yeni[d] - harcanan;
+      }
+
+      closeBudgetModal();
+      setStatus("[1. AŞAMA TAMAMLANDI] Departman başlangıç bütçeleri tanımlandı. Şimdi fiş ekleyebilir veya 'Örnek Test Verisi Yükle (Seçenek 8)' butonunu kullanabilirsiniz.", "ok");
+      renderAll();
+    }
+
+    function renderAll() {
+      document.getElementById("simDayBadge").textContent = `Simülasyon Günü: +${simulasyonGunu} Gün`;
+      document.getElementById("capacityPill").textContent = `Kapasite: ${fisSayaci} / ${MAX_FIS} Fiş`;
+      document.getElementById("formCapDesc").textContent = `Kapasite: ${fisSayaci} / ${MAX_FIS} Fiş (Sonraki Fiş ID: #${fisSayaci})`;
+
+      // KPI Cards
+      for (let d = 0; d < DEPARTMAN_SAYISI; d++) {
+        const harcanan = baslangicButceleri[d] - guncelButceler[d];
+        const tanimli = baslangicButceleri[d] > 0;
+        const oran = tanimli ? Math.min(100, (harcanan / baslangicButceleri[d]) * 100) : 0;
+        const kritik = tanimli && (guncelButceler[d] < baslangicButceleri[d] * 0.20);
+
+        document.getElementById(`kpiVal${d}`).textContent = formatTL(guncelButceler[d]);
+        document.getElementById(`kpiSub${d}`).textContent = `Toplam Limit: ${formatTL(baslangicButceleri[d])} • Harcanan: ${formatTL(harcanan)}`;
+        const bar = document.getElementById(`kpiBar${d}`);
+        bar.style.width = `${oran.toFixed(1)}%`;
+        bar.className = "progress-fill" + (kritik ? " crit" : "");
+
+        const badge = document.getElementById(`kpiBadge${d}`);
+        if (!tanimli) {
+          badge.textContent = "TANIMSIZ";
+          badge.className = "tag-pill";
+        } else if (kritik) {
+          badge.textContent = "KRİTİK (<%20)";
+          badge.className = "tag-pill crit";
+        } else {
+          badge.textContent = "NORMAL";
+          badge.className = "tag-pill ok";
+        }
+        document.getElementById(`kpiCard${d}`).classList.toggle("critical", kritik);
+      }
+
+      // Salary KPI & Dashboard Strip
+      const netFark = maasaEklenecek - maastanKesilecek;
+      const salBadge = document.getElementById("kpiSalaryBadge");
+      const salNetEl = document.getElementById("kpiSalaryNet");
+      if (netFark > 0) {
+        salNetEl.textContent = "+" + formatTL(netFark);
+        salNetEl.style.color = "var(--green)";
+        salBadge.textContent = "PERSONEL ALACAĞI";
+        salBadge.className = "tag-pill ok";
+        document.getElementById("dashSalaryNote").textContent = "Personele Ödenecek Alacak";
+      } else if (netFark < 0) {
+        salNetEl.textContent = formatTL(netFark);
+        salNetEl.style.color = "var(--red)";
+        salBadge.textContent = "MAAŞ KESİNTİSİ";
+        salBadge.className = "tag-pill crit";
+        document.getElementById("dashSalaryNote").textContent = "Personel Maaşından Kesinti";
+      } else {
+        salNetEl.textContent = "0,00 TL";
+        salNetEl.style.color = "var(--text)";
+        salBadge.textContent = "DENGEDE";
+        salBadge.className = "tag-pill";
+        document.getElementById("dashSalaryNote").textContent = "Dengede";
+      }
+      document.getElementById("kpiSalarySub").textContent = `Alacak (+): ${formatTL(maasaEklenecek)} | Kesinti (-): ${formatTL(maastanKesilecek)}`;
+      document.getElementById("dashSalaryAdd").textContent = "+" + formatTL(maasaEklenecek);
+      document.getElementById("dashSalaryDeduct").textContent = "-" + formatTL(maastanKesilecek);
+      document.getElementById("dashSalaryNet").textContent = (netFark > 0 ? "+" : "") + formatTL(netFark);
+
+      renderGeneralTable();
+      renderPriorityTable();
+      renderDashboardTables();
+    }
+
+    function renderGeneralTable() {
+      const tbody = document.getElementById("generalTableBody");
+      let aktifSirketToplam = 0.0;
+      let aktifSahsiToplam = 0.0;
+      let iptalSayisi = 0;
+
+      if (fisSayaci === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding: 26px; color: var(--text-muted);">Sistemde henüz kayıtlı fiş bulunmamaktadır. 1. Aşama bütçelerini tanımladıktan sonra soldaki formdan yeni fiş ekleyebilir veya "Örnek Test Verisi Yükle (Seçenek 8)" butonuna basabilirsiniz.</td></tr>`;
+      } else {
+        let rowsHtml = "";
+        for (let i = 0; i < fisSayaci; i++) {
+          const gecenGun = simulasyonGunu - fisKayitGunOffset[i];
+          const kalanGun = fisVadeGun[i] - gecenGun;
+          const turMetni = fisTur[i] === 1
+            ? `<span class="badge badge-blue">1 - Şirket</span>`
+            : `<span class="badge badge-warn">2 - Şahsi</span>`;
+
+          const vadeMetni = fisTur[i] === 1
+            ? `${fisVadeGun[i]} gün (Kalan: ${kalanGun})`
+            : `-`;
+
+          let durumBadge = "";
+          let actionHtml = "";
+
+          if (fisIptal[i]) {
+            iptalSayisi++;
+            durumBadge = `<span class="badge badge-muted">İPTAL EDİLDİ</span>`;
+            actionHtml = `<span style="font-size:12px; color:#94a3b8;">Kayıt Kilitli</span>`;
+          } else if (fisTur[i] === 2) {
+            aktifSahsiToplam += fisTutar[i];
+            durumBadge = `<span class="badge badge-warn">Maaştan Kesilecek</span>`;
+            actionHtml = `<div class="action-group"><button class="btn-xs btn-cancel" onclick="cancelReceipt(${i})">Fişi Çıkar</button></div>`;
+          } else {
+            aktifSirketToplam += fisTutar[i];
+            if (fisOdendi[i]) {
+              durumBadge = `<span class="badge badge-ok">Ödendi</span>`;
+              actionHtml = `<div class="action-group"><button class="btn-xs btn-cancel" onclick="cancelReceipt(${i})">Fişi Çıkar</button></div>`;
+            } else {
+              if (kalanGun < 0) {
+                durumBadge = `<span class="badge badge-crit">VADE AŞIMI (${-kalanGun}g)</span>`;
+              } else if (gecenGun >= 20) {
+                durumBadge = `<span class="badge badge-warn">20+ GÜN BEKLEME (${gecenGun}g)</span>`;
+              } else {
+                durumBadge = `<span class="badge badge-ok">Bekliyor (Vade içinde)</span>`;
+              }
+              actionHtml = `<div class="action-group">
+                <button class="btn-xs btn-pay" onclick="completePayment(${i})">Ödemeyi Tamamla</button>
+                <button class="btn-xs btn-cancel" onclick="cancelReceipt(${i})">Fişi Çıkar</button>
+              </div>`;
+            }
+          }
+
+          rowsHtml += `<tr class="${fisIptal[i] ? "row-cancelled" : ""}">
+            <td><strong>#${i}</strong></td>
+            <td>${departmanlar[fisDepartman[i]]}</td>
+            <td>${kategoriler[fisKategori[i]]}</td>
+            <td>${turMetni}</td>
+            <td class="num">${formatTL(fisTutar[i])}</td>
+            <td>${vadeMetni}</td>
+            <td>${durumBadge}</td>
+            <td>${actionHtml}</td>
+          </tr>`;
+        }
+        tbody.innerHTML = rowsHtml;
+      }
+
+      const toplamKalan = guncelButceler[0] + guncelButceler[1] + guncelButceler[2];
+      document.getElementById("sumTotalCount").textContent = `${fisSayaci} adet (Aktif: ${fisSayaci - iptalSayisi}, İptal: ${iptalSayisi})`;
+      document.getElementById("sumCompanyTotal").textContent = formatTL(aktifSirketToplam);
+      document.getElementById("sumPersonalTotal").textContent = formatTL(aktifSahsiToplam);
+      document.getElementById("sumRemainingBudget").textContent = formatTL(toplamKalan);
+    }
+
+    // Seçenek 3: Çift Kriterli Bubble Sort
+    function renderPriorityTable() {
+      const tbody = document.getElementById("priorityTableBody");
+      const indeksler = [];
+      const kalanGunler = new Array(MAX_FIS);
+      const gecenGunler = new Array(MAX_FIS);
+
+      for (let i = 0; i < fisSayaci; i++) {
+        if (fisTur[i] === 1 && !fisOdendi[i] && !fisIptal[i]) {
+          const gecenGun = simulasyonGunu - fisKayitGunOffset[i];
+          const kalanGun = fisVadeGun[i] - gecenGun;
+          gecenGunler[i] = gecenGun;
+          kalanGunler[i] = kalanGun;
+          indeksler.push(i);
+        }
+      }
+
+      const n = indeksler.length;
+      if (n === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding: 26px; color: var(--text-muted);">Ödeme bekleyen aktif şirket masrafı fişi bulunmamaktadır.</td></tr>`;
+        return;
+      }
+
+      // Çift Kriterli Bubble Sort (C++ algoritması ile birebir)
+      for (let i = 0; i < n - 1; i++) {
+        for (let j = 0; j < n - i - 1; j++) {
+          const id1 = indeksler[j];
+          const id2 = indeksler[j + 1];
+          let yerDegistir = false;
+
+          if (kalanGunler[id1] > kalanGunler[id2]) {
+            yerDegistir = true;
+          } else if (kalanGunler[id1] === kalanGunler[id2] && fisTutar[id1] < fisTutar[id2]) {
+            yerDegistir = true;
+          }
+
+          if (yerDegistir) {
+            const temp = indeksler[j];
+            indeksler[j] = indeksler[j + 1];
+            indeksler[j + 1] = temp;
+          }
+        }
+      }
+
+      let html = "";
+      for (let k = 0; k < n; k++) {
+        const id = indeksler[k];
+        const badges = [];
+        if (kalanGunler[id] < 0) {
+          badges.push(`<span class="badge badge-crit">[VADE AŞIMI: ${-kalanGunler[id]} gün gecikti]</span>`);
+        }
+        if (gecenGunler[id] >= 20) {
+          badges.push(`<span class="badge badge-warn">[20 GÜN BEKLEME UYARISI: ${gecenGunler[id]} gündür ödenmedi]</span>`);
+        }
+        if (badges.length === 0) {
+          badges.push(`<span class="badge badge-ok">Normal (Vade içinde)</span>`);
+        }
+
+        html += `<tr>
+          <td><strong>${k + 1}.</strong></td>
+          <td><strong>#${id}</strong></td>
+          <td>${departmanlar[fisDepartman[id]]}</td>
+          <td>${kategoriler[fisKategori[id]]}</td>
+          <td class="num">${formatTL(fisTutar[id])}</td>
+          <td class="num">${gecenGunler[id]} gün</td>
+          <td class="num">${kalanGunler[id]} gün</td>
+          <td>${badges.join(" ")}</td>
+        </tr>`;
+      }
+      tbody.innerHTML = html;
+    }
+
+    // Seçenek 4: Dashboard & 3x3 Matris
+    function renderDashboardTables() {
+      const deptBody = document.getElementById("deptSummaryBody");
+      const matBody = document.getElementById("matrixTableBody");
+
+      let topLimit = 0.0;
+      let topHarcanan = 0.0;
+      let topKalan = 0.0;
+      let deptHtml = "";
+
+      for (let d = 0; d < DEPARTMAN_SAYISI; d++) {
+        const harcanan = baslangicButceleri[d] - guncelButceler[d];
+        const tanimli = baslangicButceleri[d] > 0;
+        const oran = tanimli ? (harcanan / baslangicButceleri[d]) * 100 : 0;
+        const kritik = tanimli && (guncelButceler[d] < baslangicButceleri[d] * 0.20);
+
+        topLimit += baslangicButceleri[d];
+        topHarcanan += harcanan;
+        topKalan += guncelButceler[d];
+
+        let durumBadge = `<span class="badge badge-muted">TANIMSIZ</span>`;
+        if (tanimli) {
+          durumBadge = kritik
+            ? `<span class="badge badge-crit">KRİTİK (&lt;%20)</span>`
+            : `<span class="badge badge-ok">NORMAL</span>`;
+        }
+
+        deptHtml += `<tr>
+          <td><strong>${departmanlar[d]}</strong></td>
+          <td class="num">${formatTL(baslangicButceleri[d])}</td>
+          <td class="num">${formatTL(harcanan)}</td>
+          <td class="num">${formatTL(guncelButceler[d])}</td>
+          <td class="num">%${oran.toFixed(1)}</td>
+          <td>${durumBadge}</td>
+        </tr>`;
+      }
+
+      const genelOran = topLimit > 0 ? (topHarcanan / topLimit) * 100 : 0;
+      deptHtml += `<tr style="background:#f1f5f9; font-weight:800;">
+        <td>GENEL TOPLAM</td>
+        <td class="num">${formatTL(topLimit)}</td>
+        <td class="num">${formatTL(topHarcanan)}</td>
+        <td class="num">${formatTL(topKalan)}</td>
+        <td class="num">%${genelOran.toFixed(1)}</td>
+        <td>-</td>
+      </tr>`;
+      deptBody.innerHTML = deptHtml;
+
+      let matHtml = "";
+      for (let d = 0; d < DEPARTMAN_SAYISI; d++) {
+        matHtml += `<tr><td><strong>${departmanlar[d]}</strong></td>`;
+        for (let k = 0; k < KATEGORI_SAYISI; k++) {
+          const val = kategoriHarcamalari[d][k];
+          const pay = topHarcanan > 0 ? (val / topHarcanan) * 100 : 0;
+          matHtml += `<td class="num">${formatTL(val)} <span style="color:var(--text-muted); font-weight:500;">(%${pay.toFixed(1)})</span></td>`;
+        }
+        matHtml += `</tr>`;
+      }
+      matBody.innerHTML = matHtml;
+    }
+
+    // Başlangıç Render
+    renderAll();
+  </script>
+</body>
+</html>
