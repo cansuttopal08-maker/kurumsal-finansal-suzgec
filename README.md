@@ -3,7 +3,7 @@
 Bu proje, kurumsal ve şahsi finansal fişlerin takibini, departman ve kategori bazlı analizini, vade kontrolünü ve genel raporlamasını sağlayan C++ tabanlı bir bütçe yönetim algoritması ve web arayüzüdür.
 
 ## Canlı Web Arayüzü
-Projeyi tarayıcı üzerinden doğrudan incelemek ve test etmek için [Web Arayüzünü Aç](file:///C:/Users/cansu/Downloads/kurumsal_finansal_suzgec%20(1).html) bağlantısına tıklayabilirsiniz.
+Projeyi tarayıcı üzerinden doğrudan incelemek ve test etmek için [Web Arayüzünü Aç]((https://cansuttopal08-maker.github.io/kurumsal-finansal-ozgec/)) bağlantısına tıklayabilirsiniz.
 
 ## Proje Dosyaları
 * **Butcealgoritma.cpp:** Projenin C++ kaynak kod dosyası
