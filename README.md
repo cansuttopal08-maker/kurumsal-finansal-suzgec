@@ -16,4 +16,8 @@ Projeyi tarayıcı üzerinden doğrudan incelemek ve test etmek için [Web Aray�
 * Departman, kategori, tür ve vade bilgilerine göre kayıt tutma
 * İptal edilen kayıtları filtreleyerek genel fiş raporu dökümü alma
 
-https://github.com/cansuttopal08-maker/kurumsal-finansal-suzgec/raw/refs/heads/main/Kurumsal%20Finansal%20Suzgec%20Terminal%20C%C4%B1kt%C4%B1s%C4%B1.mp4
+
+
+https://github.com/user-attachments/assets/c8db1a1a-f541-40e2-ac22-868adb35f12d
+
+
