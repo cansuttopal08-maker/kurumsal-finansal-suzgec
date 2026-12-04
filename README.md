@@ -15,3 +15,5 @@ Projeyi tarayıcı üzerinden doğrudan incelemek ve test etmek için [Web Aray�
 * Kurumsal ve şahsi harcama/fiş ayrımı ve toplam tutar hesaplama
 * Departman, kategori, tür ve vade bilgilerine göre kayıt tutma
 * İptal edilen kayıtları filtreleyerek genel fiş raporu dökümü alma
+
+https://github.com/cansuttopal08-maker/kurumsal-finansal-suzgec/raw/refs/heads/main/Kurumsal%20Finansal%20Suzgec%20Terminal%20C%C4%B1kt%C4%B1s%C4%B1.mp4
